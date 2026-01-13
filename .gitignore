@@ -1,0 +1,78 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb
+
+# 数据文件（大文件）
+data/raw/*.json
+data/processed/*.json
+data/vector_db/
+*.db
+*.sqlite
+
+# 模型文件
+models/*/
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+
+# 日志文件
+logs/
+*.log
+
+# 环境变量
+.env
+.env.local
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 临时文件
+*.tmp
+*.temp
+.cache/
+
+# 评估结果
+evaluation_results.json
+results/
+*.csv
+
+# 配置文件（如果包含敏感信息）
+# config.local.yaml

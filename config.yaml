@@ -1,0 +1,67 @@
+# 项目配置文件
+
+# 领域设置
+domain:
+  name: "医疗"  # 可选：医疗、法律、金融、教育
+  dataset_path: "data/raw"
+  processed_path: "data/processed"
+  vector_db_path: "data/vector_db"
+
+# 模型配置
+model:
+  # LLM模型（用于生成）
+  llm_name: "Qwen/Qwen2.5-7B-Instruct"  # 或 "meta-llama/Llama-3.1-8B-Instruct"
+  llm_device: "cuda"  # 或 "cpu"
+  llm_max_length: 32768  # 长上下文支持
+  llm_temperature: 0.7
+  llm_top_p: 0.9
+  
+  # Embedding模型（用于检索）
+  embedding_name: "BAAI/bge-large-zh-v1.5"  # 中文embedding模型
+  embedding_device: "cuda"  # 或 "cpu"
+  embedding_dim: 1024
+  
+  # 微调配置
+  fine_tune:
+    enabled: false
+    method: "lora"  # "lora" 或 "sft"
+    lora_r: 16
+    lora_alpha: 32
+    lora_dropout: 0.1
+    output_dir: "models/finetuned"
+
+# RAG配置
+rag:
+  chunk_size: 512  # 文档分块大小
+  chunk_overlap: 50  # 块重叠大小
+  top_k: 5  # 检索top-k文档
+  similarity_threshold: 0.6  # 相似度阈值
+  max_context_length: 32000  # 最大上下文长度
+  
+  # 检索策略
+  retrieval_strategy: "hybrid"  # "dense", "sparse", "hybrid"
+  rerank: false  # 是否使用重排序
+  rerank_model: "BAAI/bge-reranker-large"
+
+# 向量数据库
+vector_db:
+  type: "chroma"  # "chroma" 或 "faiss"
+  persist_directory: "data/vector_db/chroma"
+  collection_name: "medical_qa"
+
+# 对话配置
+conversation:
+  max_history: 10  # 最大对话轮数
+  enable_memory: true  # 启用对话记忆
+
+# 评估配置
+evaluation:
+  test_dataset_path: "data/test"
+  metrics: ["accuracy", "f1", "rouge", "hallucination_rate"]
+  benchmark: "CMedQA"  # 或 "LegalBench"
+
+# Web界面
+web:
+  interface: "gradio"  # "gradio", "streamlit", "fastapi"
+  port: 7860
+  share: false
